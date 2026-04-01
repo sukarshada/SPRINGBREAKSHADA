@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رحلة الربيع السعيدة</title>
+  <style>
+    :root{
+      --bg1:#fffaf1;
+      --bg2:#f4ffe8;
+      --bg3:#eef8ff;
+      --card:#ffffffee;
+      --green:#78b75b;
+      --green-dark:#4e7b38;
+      --pink:#f7b8c9;
+      --yellow:#ffe6a3;
+      --blue:#bfe7ff;
+      --text:#2f3a2f;
+      --muted:#5e6c5e;
+      --shadow:0 14px 34px rgba(0,0,0,.10);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      min-height:100vh;
+      font-family: Arial, "Noto Sans Arabic", sans-serif;
+      background:
+        radial-gradient(circle at top right, #fff2c8 0%, transparent 22%),
+        radial-gradient(circle at left 20%, #ffd9e6 0%, transparent 24%),
+        radial-gradient(circle at bottom right, #dff6d7 0%, transparent 28%),
+        linear-gradient(180deg, var(--bg1), var(--bg2) 48%, var(--bg3));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    .floating{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .petal{
+      position:absolute;
+      top:-40px;
+      font-size:22px;
+      opacity:.55;
+      animation: fall linear infinite;
+    }
+    @keyframes fall{
+      0%{transform:translateY(-40px) rotate(0deg)}
+      100%{transform:translateY(110vh) rotate(360deg)}
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width:920px;
+      margin:0 auto;
+      padding:24px 16px 44px;
+    }
+
+    .main-card{
+      background:var(--card);
+      backdrop-filter: blur(6px);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      border:2px solid #eef5dd;
+      padding:22px;
+      animation: appear .55s ease;
+    }
+
+    @keyframes appear{
+      from{opacity:0; transform:translateY(14px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .hero{
+      text-align:center;
+      padding:6px 4px 18px;
+    }
+
+    .hero .mini{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:#fff6cf;
+      color:#6c5600;
+      font-weight:bold;
+      margin-bottom:12px;
+      font-size:.95rem;
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size:2.3rem;
+      color:var(--green-dark);
+    }
+
+    .sub{
+      color:var(--muted);
+      line-height:1.9;
+      font-size:1.08rem;
+      max-width:760px;
+      margin:0 auto;
+    }
+
+    .madeby{
+      margin-top:14px;
+      color:#6a756a;
+      font-size:1rem;
+      font-weight:bold;
+    }
+
+    .screen{display:none}
+    .screen.active{display:block; animation:fadeIn .35s ease}
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(10px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .start-box, .result-box{
+      max-width:760px;
+      margin:18px auto 0;
+      background:#fffef8;
+      border:2px solid #edf3d9;
+      border-radius:24px;
+      padding:22px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+      color:#43643a;
+    }
+
+    input[type="text"]{
+      width:100%;
+      padding:16px 18px;
+      font-size:1.08rem;
+      border-radius:18px;
+      border:2px solid #dbe8b5;
+      outline:none;
+      background:white;
+      color:var(--text);
+      transition:.2s ease;
+    }
+    input[type="text"]:focus{
+      border-color:#9dd37b;
+      box-shadow:0 0 0 4px rgba(157,211,123,.16);
+    }
+
+    .hint{
+      margin-top:8px;
+      color:#738173;
+      font-size:.95rem;
+      line-height:1.7;
+    }
+
+    .buttons{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:18px;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      font-family:inherit;
+      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 18px rgba(0,0,0,.09);
+      filter:brightness(1.01);
+    }
+
+    .primary{
+      background:linear-gradient(180deg, #8fd36f, #73b857);
+      color:white;
+      padding:14px 24px;
+      font-size:1.08rem;
+      border-radius:18px;
+      font-weight:bold;
+    }
+
+    .secondary{
+      background:#ffe8aa;
+      color:#6a5600;
+      padding:13px 20px;
+      font-size:1rem;
+      border-radius:18px;
+      font-weight:bold;
+    }
+
+    .progress-wrap{
+      max-width:760px;
+      margin:12px auto 20px;
+    }
+
+    .progress-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      color:#607060;
+      font-size:.98rem;
+      margin-bottom:8px;
+    }
+
+    .progress{
+      width:100%;
+      height:14px;
+      background:#edf2dd;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress-fill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:linear-gradient(90deg, #ffc98c, #95d86f, #8fd6ff);
+      transition:width .35s ease;
+    }
+
+    .question-card{
+      max-width:760px;
+      margin:0 auto;
+      background:#fffef8;
+      border:2px solid #ecf2d9;
+      border-radius:26px;
+      padding:22px;
+      box-shadow:0 12px 25px rgba(0,0,0,.06);
+    }
+
+    .badge{
+      display:inline-block;
+      background:#ffe3ef;
+      color:#8a4561;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:.95rem;
+      font-weight:bold;
+      margin-bottom:16px;
+    }
+
+    .question{
+      font-size:1.52rem;
+      line-height:1.9;
+      color:#2f4a2c;
+      margin-bottom:18px;
+      min-height:88px;
+    }
+
+    .choices{
+      display:grid;
+      gap:12px;
+    }
+
+    .choice{
+      width:100%;
+      text-align:right;
+      background:#f9fdf2;
+      color:var(--text);
+      border:2px solid #dbe8b5;
+      border-radius:20px;
+      padding:16px 18px;
+      font-size:1.07rem;
+      line-height:1.8;
+    }
+
+    .feedback{
+      min-height:36px;
+      margin-top:14px;
+      color:#5b8744;
+      font-weight:bold;
+      font-size:1rem;
+    }
+
+    .certificate{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.98)),
+        radial-gradient(circle at top right, #fff1b5 0%, transparent 30%),
+        radial-gradient(circle at bottom left, #ffd7e5 0%, transparent 32%);
+      border:3px solid #eed88f;
+      border-radius:28px;
+      padding:28px 24px;
+      margin-top:16px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .certificate:before,
+    .certificate:after{
+      content:"🌸";
+      position:absolute;
+      font-size:36px;
+      opacity:.25;
+    }
+    .certificate:before{top:12px; right:16px}
+    .certificate:after{bottom:12px; left:16px}
+
+    .cert-title{
+      text-align:center;
+      color:#597c37;
+      font-size:2rem;
+      margin:0 0 8px;
+    }
+
+    .cert-sub{
+      text-align:center;
+      color:#7e6b2e;
+      font-weight:bold;
+      margin-bottom:18px;
+      line-height:1.8;
+    }
+
+    .student-name{
+      text-align:center;
+      font-size:2rem;
+      color:#2f4a2c;
+      font-weight:bold;
+      margin:14px 0 18px;
+      background:#fff9dd;
+      border:2px dashed #e9cf73;
+      border-radius:18px;
+      padding:12px;
+    }
+
+    .cert-text{
+      color:#425142;
+      line-height:2.15;
+      font-size:1.08rem;
+      white-space:pre-line;
+    }
+
+    .traits{
+      margin-top:16px;
+      background:#fffdf5;
+      border:2px dashed #efdba2;
+      border-radius:18px;
+      padding:16px;
+      line-height:2;
+      font-size:1.03rem;
+    }
+
+    .signature{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:end;
+      margin-top:22px;
+      flex-wrap:wrap;
+      color:#667066;
+      font-size:.98rem;
+    }
+
+    .sig-strong{
+      color:#415a35;
+      font-weight:bold;
+      font-size:1.05rem;
+    }
+
+    .footer-note{
+      text-align:center;
+      margin-top:16px;
+      color:#6d766d;
+      line-height:1.9;
+      font-size:.98rem;
+    }
+
+    .download-tip{
+      background:#eef9ff;
+      border:2px solid #cfeeff;
+      color:#3e6882;
+      border-radius:18px;
+      padding:12px 14px;
+      margin-top:16px;
+      line-height:1.8;
+      font-size:.95rem;
+      text-align:center;
+    }
+
+    .tiny{
+      text-align:center;
+      margin-top:10px;
+      font-size:.92rem;
+      color:#7b877b;
+    }
+
+    @media print{
+      body{background:white}
+      .floating,.hero,.buttons,.progress-wrap,.tiny,.download-tip{display:none !important}
+      .main-card,.result-box,.certificate{box-shadow:none; border:none}
+      .wrap{padding:0}
+    }
+
+    @media (max-width:640px){
+      h1{font-size:1.85rem}
+      .question{font-size:1.25rem; min-height:72px}
+      .cert-title{font-size:1.6rem}
+      .student-name{font-size:1.55rem}
+      .start-box,.question-card,.result-box,.main-card{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="floating" id="floating"></div>
+
+  <div class="wrap">
+    <div class="main-card">
+      <div class="hero">
+        <div class="mini">🌷 لعبة ربيعية لطيفة لطلاب الصفوف من الثالث حتى السادس 🌷</div>
+        <h1>رحلة الربيع السعيدة</h1>
+        <div class="sub">
+          لعبة خفيفة وجميلة تودّع الفصل بابتسامة، وتستقبل العطلة بقلب أخفّ وأجمل.
+          في كل محطة سيختار الطالب ما يشبهه أكثر، وفي النهاية سيحصل على شهادة ربيعية خاصة باسمه.
+        </div>
+        <div class="madeby">إعداد: المعالجة الوظيفي شدا عابد</div>
+      </div>
+
+      <section id="startScreen" class="screen active">
+        <div class="start-box">
+          <label for="studentName">اكتب اسمك هنا:</label>
+          <input id="studentName" type="text" maxlength="40" placeholder="مثال: ليان / محمد / جود" />
+          <div class="hint">
+            بعد كتابة الاسم، اضغط على "ابدأ الرحلة".
+            ستجيب عن خمس محطات جميلة، وفي النهاية ستحصل على شهادة ربيعية باسمك.
+          </div>
+          <div class="buttons">
+            <button class="primary" id="startBtn">ابدأ الرحلة 🌿</button>
+          </div>
+          <div class="tiny">هذه اللعبة مناسبة لنهاية الفصل وتمنح الطالب لحظة خفيفة ودافئة قبل العطلة.</div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span id="stepText">المحطة 1 من 5</span>
+            <span id="badgeText">محطة جميلة</span>
+          </div>
+          <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="badge" id="questionBadge">محطة الربيع</div>
+          <div class="question" id="questionText"></div>
+          <div class="choices" id="choicesBox"></div>
+          <div class="feedback" id="feedback"></div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen">
+        <div class="result-box">
+          <div class="certificate" id="certificate">
+            <div class="cert-title">شهادة عطلة ربيعية سعيدة</div>
+            <div class="cert-sub">تُمنح هذه الشهادة بكل محبة للطالب/ـة</div>
+            <div class="student-name" id="certName">اسم الطالب</div>
+            <div class="cert-text" id="certText"></div>
+            <div class="traits" id="traitsBox"></div>
+            <div class="signature">
+              <div>
+                <div>بكل فخر ومحبة</div>
+                <div class="sig-strong">المعالجة الوظيفي شدا عابد</div>
+              </div>
+              <div>
+                <div>مع أمنيات بعطلة مليئة</div>
+                <div class="sig-strong">بالراحة والفرح والبدايات الجميلة 🌸</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="download-tip">
+            اضغط على زر <strong>تنزيل الشهادة</strong> لحفظها كملف صفحة HTML، أو اضغط <strong>طباعة / حفظ PDF</strong> إذا أردت حفظ الشهادة بشكل أنيق.
+          </div>
+
+          <div class="buttons">
+            <button class="primary" id="downloadBtn">تنزيل الشهادة ⬇️</button>
+            <button class="secondary" onclick="window.print()">طباعة / حفظ PDF 🖨️</button>
+            <button class="secondary" id="restartBtn">إعادة اللعبة 🔄</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const petals = ["🌸","🌼","🌷","🍃"];
+    const floating = document.getElementById("floating");
+    for(let i=0;i<18;i++){
+      const s = document.createElement("span");
+      s.className = "petal";
+      s.textContent = petals[Math.floor(Math.random()*petals.length)];
+      s.style.left = Math.random()*100 + "vw";
+      s.style.animationDuration = (8 + Math.random()*8) + "s";
+      s.style.animationDelay = (Math.random()*6) + "s";
+      s.style.fontSize = (18 + Math.random()*14) + "px";
+      floating.appendChild(s);
+    }
+
+    const steps = [
+      {
+        badge:"محطة الفخر",
+        question:"ما الشيء الذي يجعلك تشعر بالفخر بنفسك هذا الفصل؟",
+        choices:[
+          {text:"تعلمت شيئًا جديدًا وكان في البداية صعبًا عليّ", line:"أنت شخص يملك قدرة جميلة على التعلّم والتقدّم حتى حين يبدأ الطريق صعبًا.", short:"روح تعلّم جميلة"},
+          {text:"تحسّنت خطوة خطوة، حتى لو كان تقدّمي بسيطًا", line:"أنت تفهم أن الخطوات الصغيرة ليست قليلة، بل هي بداية كل نجاح حقيقي.", short:"صبر وتقدّم"},
+          {text:"كنت لطيفًا مع غيري وساعدت من حولي", line:"أنت لا تحمل فقط عقلًا يتعلّم، بل قلبًا يجعل المكان ألطف وأدفأ.", short:"قلب طيب"},
+          {text:"مررت بأيام صعبة لكنني واصلت", line:"ثباتك في الأيام الصعبة دليل قوة لا تُرى دائمًا، لكنها عظيمة جدًا.", short:"قوة داخلية"}
+        ]
+      },
+      {
+        badge:"محطة اللطف",
+        question:"في العطلة، أي نوع من الجمال تريد أن تضيفه إلى أيامك؟",
+        choices:[
+          {text:"أقضي وقتًا لطيفًا مع أهلي أو من أحب", line:"وجودك بين من تحب يصنع دفئًا، ويذكّرك أن الفرح يكبر حين يُشارك.", short:"دفء ومحبة"},
+          {text:"أعطي نفسي راحة حقيقية من التعب والضغط", line:"أنت تستحق الراحة، والراحة ليست كسلًا بل عناية صادقة بالنفس.", short:"راحة مستحقة"},
+          {text:"أفعل شيئًا جميلًا أو لطيفًا لشخص آخر", line:"اختيارك للّطف يدل على نفس كريمة تعرف قيمة الأثر الطيب.", short:"روح عطاء"},
+          {text:"أجرّب شيئًا جديدًا وممتعًا", line:"فيك روح فضول جميلة تجعل الحياة أوسع وأكثر إشراقًا.", short:"حب الاكتشاف"}
+        ]
+      },
+      {
+        badge:"محطة الفرح",
+        question:"أي عطلة تشبه قلبك أكثر؟",
+        choices:[
+          {text:"عطلة فيها ضحك ومرح وذكريات حلوة", line:"يبدو أن الفرح يليق بك، وأن حضورك يجعل اللحظات أخف وأجمل.", short:"حب الفرح"},
+          {text:"عطلة هادئة فيها راحة وهدوء ونفس طويل", line:"في هدوئك حكمة، وفي رغبتك بالسكينة وعي جميل بما تحتاجه روحك.", short:"حب السكينة"},
+          {text:"عطلة متوازنة: قليل من الراحة وقليل من المتعة", line:"اختيارك يدل على توازن جميل ونضج يجعلك تعرف ما يناسبك فعلًا.", short:"توازن ونضج"},
+          {text:"عطلة فيها وقت لي وحدي ووقت لمن أحب", line:"أنت تعرف كيف تحافظ على نفسك، وفي الوقت نفسه تبقى قريبًا من من تحب.", short:"قرب وحدود جميلة"}
+        ]
+      },
+      {
+        badge:"محطة التخفف",
+        question:"ما الشيء الذي تريد أن تتركه خلفك قبل بداية العطلة؟",
+        choices:[
+          {text:"التعب الذي جمعته خلال الفصل", line:"من حق قلبك وجسدك أن يتنفّسا، وأن يتركا التعب يمرّ بدل أن يظلّ معك.", short:"تخفف من التعب"},
+          {text:"التوتر من الدراسة أو الامتحانات", line:"لقد فعلت ما عليك، والآن جاء وقت أن تهدأ وتمنح نفسك مساحة أوسع.", short:"هدوء بعد الجهد"},
+          {text:"الخوف من الخطأ أو من أن لا أكون كافيًا", line:"أنت كافٍ أكثر مما تظن، والخطأ لا يصغّرك بل يعلّمك ويقوّيك.", short:"ثقة بالنفس"},
+          {text:"أي موقف أزعجني وأريد أن أمضي بخفة", line:"اختيارك للسلام الداخلي خطوة ناضجة وجميلة جدًا، لأن القلب لا يحتاج أن يحمل كل شيء.", short:"سلام داخلي"}
+        ]
+      },
+      {
+        badge:"محطة الأمنية",
+        question:"اختر الأمنية الأقرب إلى قلبك لهذه العطلة:",
+        choices:[
+          {text:"أن أعيش أيامًا سعيدة وخفيفة", line:"أمنيتك بسيطة وجميلة، وأحيانًا أجمل الأمنيات هي تلك التي تشبه الراحة والرضا.", short:"سعادة خفيفة"},
+          {text:"أن أعود بعد العطلة بطاقة أجمل", line:"فيك رغبة صادقة بالبدء من جديد، وهذه من أجمل صفات الشخص الذي يكبر من داخله.", short:"بداية جديدة"},
+          {text:"أن أحمل معي ذكرى جميلة لا أنساها", line:"أنت شخص يلتقط المعاني الحلوة من الأيام، ويعرف كيف يحفظ الضوء الصغير.", short:"ذكريات جميلة"},
+          {text:"أن أشعر بالطمأنينة والراحة الحقيقية", line:"حين تطلب الطمأنينة، فهذا يعني أنك تفهم قيمة السلام الداخلي، وهي قيمة عظيمة.", short:"طمأنينة"}
+        ]
+      }
+    ];
+
+    let current = 0;
+    let studentName = "";
+    let selectedLines = [];
+    let selectedTraits = [];
+
+    const startScreen = document.getElementById("startScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const nameInput = document.getElementById("studentName");
+    const startBtn = document.getElementById("startBtn");
+    const stepText = document.getElementById("stepText");
+    const badgeText = document.getElementById("badgeText");
+    const questionBadge = document.getElementById("questionBadge");
+    const questionText = document.getElementById("questionText");
+    const choicesBox = document.getElementById("choicesBox");
+    const feedback = document.getElementById("feedback");
+    const progressFill = document.getElementById("progressFill");
+    const certName = document.getElementById("certName");
+    const certText = document.getElementById("certText");
+    const traitsBox = document.getElementById("traitsBox");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function showScreen(id){
+      [startScreen, gameScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      id.classList.add("active");
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function startGame(){
+      const name = nameInput.value.trim();
+      if(!name){
+        alert("من فضلك اكتب اسم الطالب أولًا 🌸");
+        nameInput.focus();
+        return;
+      }
+      studentName = name;
+      current = 0;
+      selectedLines = [];
+      selectedTraits = [];
+      renderStep();
+      showScreen(gameScreen);
+    }
+
+    function renderStep(){
+      const step = steps[current];
+      stepText.textContent = `المحطة ${current + 1} من ${steps.length}`;
+      badgeText.textContent = step.badge;
+      questionBadge.textContent = step.badge;
+      questionText.textContent = step.question;
+      feedback.textContent = "";
+      progressFill.style.width = `${(current / steps.length) * 100}%`;
+      choicesBox.innerHTML = "";
+
+      step.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.textContent = choice.text;
+        btn.onclick = () => pickChoice(choice);
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    function pickChoice(choice){
+      selectedLines.push(choice.line);
+      selectedTraits.push(choice.short);
+      feedback.textContent = "🌿 اختيار جميل جدًا";
+      setTimeout(() => {
+        current++;
+        if(current < steps.length){
+          renderStep();
+        } else {
+          progressFill.style.width = "100%";
+          buildCertificate();
+          showScreen(resultScreen);
+        }
+      }, 520);
+    }
+
+    function buildCertificate(){
+      certName.textContent = studentName;
+
+      const intro = `إلى الطالب/ـة العزيز/ة ${studentName}،
+
+مع نهاية هذا الفصل، تأتي هذه الشهادة الصغيرة لتقول لك شيئًا مهمًا جدًا:
+أنت لست فقط طالبًا أنجز دروسه ومهامه، بل شخص يحمل داخله صفات جميلة تستحق أن تُرى وأن يُفتخر بها.
+
+في رحلتك الربيعية هذه، ظهرت منك معانٍ جميلة، وكل اختيار اخترته كشف جانبًا لطيفًا من شخصيتك.
+ربما كنت تحتاج فقط إلى لحظة هادئة لتتذكّر أنك تحمل في داخلك أشياء كثيرة جميلة:
+قدرة على التعلّم، أو صبرًا، أو قلبًا طيبًا، أو رغبة صادقة في الراحة، أو حبًا للفرح، أو بحثًا عن الطمأنينة.
+
+ومع بداية العطلة، نتمنى لك أيامًا خفيفة تشبه الربيع:
+أيامًا فيها راحة بعد تعب،
+وضوء بعد ضغط،
+وفرح صغير يكبر داخل قلبك،
+وذكريات لطيفة تعيش معك حتى بعد انتهاء العطلة.
+
+ارجع بعد العطلة وأنت أخفّ قلبًا، وأهدأ روحًا، وأجمل ابتسامة.
+أنت تستحق عطلة مليئة بالسلام، والدفء، واللحظات الحلوة.
+عطلة ربيعية سعيدة جدًا لك 🌸`;
+
+      certText.textContent = intro;
+
+      const uniqueTraits = [...new Set(selectedTraits)];
+      const traitLines = selectedLines.map(line => `• ${line}`).join("\n");
+      traitsBox.innerHTML = `
+        <strong>أشياء جميلة ظهرت فيك خلال اللعبة:</strong><br><br>
+        <div style="margin-bottom:10px;">${uniqueTraits.map(t => `🌼 ${t}`).join(" &nbsp; • &nbsp; ")}</div>
+        <div style="white-space:pre-line;">${traitLines}</div>
+      `;
+    }
+
+    function restartGame(){
+      current = 0;
+      selectedLines = [];
+      selectedTraits = [];
+      nameInput.value = "";
+      showScreen(startScreen);
+      setTimeout(() => nameInput.focus(), 150);
+    }
+
+    function downloadCurrentHtml(){
+      const htmlContent = document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], {type:"text/html;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (studentName || "student").replace(/[^\u0600-\u06FF\w\- ]/g, "").trim() || "student";
+      a.href = url;
+      a.download = `شهادة_ربيعية_${safeName}.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    startBtn.addEventListener("click", startGame);
+    restartBtn.addEventListener("click", restartGame);
+    downloadBtn.addEventListener("click", downloadCurrentHtml);
+    nameInput.addEventListener("keydown", (e) => {
+      if(e.key === "Enter") startGame();
+    });
+  </script>
+</body>
+</html>
